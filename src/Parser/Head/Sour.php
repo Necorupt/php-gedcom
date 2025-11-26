@@ -57,6 +57,8 @@ class Sour extends \Gedcom\Parser\Component
                     $data = \Gedcom\Parser\Head\Sour\Data::parse($parser);
                     $source->setData($data);
                     break;
+                case '_RTLSAVE':
+                    break;
                 default:
                     $parser->logUnhandledRecord(self::class . ' @ ' . __LINE__);
             }

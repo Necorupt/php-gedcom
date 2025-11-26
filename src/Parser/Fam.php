@@ -125,6 +125,9 @@ class Fam extends \Gedcom\Parser\Component
                     $fam->addObje($obje);
                     break;
 
+                case '_UID':
+                case '_UPD':
+                    break;
                 default:
                     if (strpos($recordType, '_') === 0) {
                         $fam->addExtensionTag($recordType, isset($record[2]) ? $record[2] : '');

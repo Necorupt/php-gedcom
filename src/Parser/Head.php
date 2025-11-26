@@ -91,6 +91,9 @@ class Head extends \Gedcom\Parser\Component
                 case 'NOTE':
                     $head->setNote($parser->parseMultiLineRecord());
                     break;
+                case '_EXPORTED_FROM_SITE_ID':
+                case '_PROJECT_GUID':
+                    break;
                 default:
                     $parser->logUnhandledRecord(self::class.' @ '.__LINE__);
             }

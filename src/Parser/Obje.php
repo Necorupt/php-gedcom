@@ -76,6 +76,10 @@ class Obje extends \Gedcom\Parser\Component
                     $chan = \Gedcom\Parser\Chan::parse($parser);
                     $obje->setChan($chan);
                     break;
+                case '_PHOTO_RIN':
+                case '_PRIM_CUTOUT':
+                case '_PARENTPHOTO':
+                    break;
                 default:
                     $parser->logUnhandledRecord(self::class.' @ '.__LINE__);
             }

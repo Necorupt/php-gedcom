@@ -59,6 +59,17 @@ class ObjeRef extends \Gedcom\Parser\Component
                         $obje->addNote($note);
                     }
                     break;
+                case '_PARENTRIN':
+                case '_FILESIZE':
+                case '_POSITION':
+                case '_PHOTO_RIN':
+                case '_PRIM_CUTOUT':
+                case '_PARENTPHOTO':
+                case '_PRIM':
+                case '_CUTOUT':
+                case '_DATE':
+                case '_PERSONALPHOTO':
+                    break;
                 default:
                     $parser->logUnhandledRecord(get_class() . ' @ ' . __LINE__);
             }

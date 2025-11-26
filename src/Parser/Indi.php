@@ -39,13 +39,19 @@ class Indi extends \Gedcom\Parser\Component
 
         while (!$parser->eof()) {
             $record = $parser->getCurrentLineRecord();
-            $recordType = strtoupper(trim((string) $record[1]));
             $currentDepth = (int) $record[0];
 
             if ($currentDepth <= $depth) {
                 $parser->back();
                 break;
             }
+
+            if(isset($record[1]) == false){
+                $parser->forward();
+                continue;
+            }
+
+            $recordType = strtoupper(trim((string) $record[1]));
 
             switch ($recordType) {
                 case '_UID':
@@ -179,6 +185,11 @@ class Indi extends \Gedcom\Parser\Component
                     break;
                 case 'RESI':
                     $needRegisterMainIndi = true;
+                    break;
+                case 'ADDR':
+                case 'EMAIL':
+                case 'CITY':
+                case '_UPD':
                     break;
                 default:
                     $parser->logUnhandledRecord(self::class . ' @ ' . __LINE__);

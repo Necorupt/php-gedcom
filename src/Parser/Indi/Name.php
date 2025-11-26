@@ -84,6 +84,8 @@ class Name extends \Gedcom\Parser\Component
                 case 'ROMN':
                     $name->setRomn(\Parser\Indi\Name\Romn::parse($parser));
                     break;
+                case '_MARNM':
+                    break;
                 default:
                     $parser->logUnhandledRecord(self::class.' @ '.__LINE__);
             }

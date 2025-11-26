@@ -145,6 +145,12 @@ class Parser implements ParserInterface
 
         while (!$this->eof()) {
             $record = $this->getCurrentLineRecord();
+
+            if(isset($record[1]) == false){
+                $this->forward();
+                continue;
+            }
+
             $recordType = strtoupper(trim((string) $record[1]));
             $currentDepth = (int) $record[0];
 
@@ -460,6 +466,11 @@ class Parser implements ParserInterface
                 }
             } else {
                 $this->logUnhandledRecord(self::class . ' @ ' . __LINE__);
+            }
+ 
+            $record = $this->getCurrentLineRecord();
+            if (isset($record[1]) && trim((string) $record[1]) == 'TRLR'){
+                break;
             }
 
             $this->forward();
